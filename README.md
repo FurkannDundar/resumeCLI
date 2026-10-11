@@ -1,14 +1,14 @@
 # 📄 ResumeCLI - JSON to PDF Resume Generator
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-green)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-Template-blue)
 ![Build](https://img.shields.io/badge/Build-Maven-purple)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 **ResumeCLI**, CV bilgilerinizi (`JSON`), bir HTML şablonu (`Thymeleaf`) kullanarak profesyonel formatta **PDF** çıktısına dönüştüren, Java tabanlı bir Komut Satırı Aracıdır (CLI).
 
-(Kullanılan CV Taslağı: Jack's Resume)
+(Kullanılan CV Taslağı: Jake's Resume)
 
 ---
 
@@ -47,8 +47,8 @@ Terminalde
 - git clone https://github.com/FurkannDundar/ResumeCLI
 - cd ResumeCLI
 - Projenin ana dizinine CV bilgilerinizi içerecek bir json dosyası ekleyin. Test için `test.json` dosyasını kullanabilirsiniz.
-- mvn clean packge
-- java -jar target/resumecli-0.0.1-SNAPSHOT.jar -i test.json -o resume.pdf
+- ./mvnw clean package
+- java -jar target/resumeCLI-0.0.1-SNAPSHOT.jar -i test.json -o resume.pdf
 
 - `-i`: Okunacak JSON dosyasının yolu
 - `-o`: Oluşturulacak PDF dosyasının yolu.

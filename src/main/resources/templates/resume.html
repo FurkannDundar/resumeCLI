@@ -7,22 +7,12 @@
         /* --- SAYFA YAPISI --- */
         @page {
             size: A4;
-            margin: 0;
+            margin: 15mm 18mm;
         }
         body {
-            background-color: #525659; /* Arkaplan rengi (sadece webde görünür) */
             font-family: "Times New Roman", Times, serif;
             margin: 0;
-            padding: 20px;
-        }
-        .page {
-            background-color: white;
-            width: 210mm;
-            /* min-height PDF'te gerekmez ama web önizleme için kalsın */
-            min-height: 297mm;
-            padding: 20mm;
-            box-sizing: border-box;
-            margin: 0 auto; /* Sayfayı ortalar */
+            padding: 0;
         }
 
         /* --- HEADER --- */
@@ -110,25 +100,24 @@
 </head>
 <body>
 
-<div class="page">
     <header>
         <h1 th:text="${resume.personalInformation.fullName}">İsim Soyisim</h1>
         <div class="contact-info">
             <span th:text="${resume.personalInformation.phoneNumber}">Telefon</span>
 
-            <span th:if="${resume.personalInformation.email}"> |
+            <span th:if="${!#strings.isEmpty(resume.personalInformation.email)}"> |
                 <a th:href="'mailto:' + ${resume.personalInformation.email}" th:text="${resume.personalInformation.email}">Mail</a>
             </span>
 
-            <span th:if="${resume.personalInformation.linkedinUrl}"> |
+            <span th:if="${!#strings.isEmpty(resume.personalInformation.linkedinUrl)}"> |
                 <a th:href="'https://' + ${resume.personalInformation.linkedinUrl}" th:text="${resume.personalInformation.linkedinUrl}">Linkedin</a>
             </span>
 
-            <span th:if="${resume.personalInformation.websiteUrl}"> |
+            <span th:if="${!#strings.isEmpty(resume.personalInformation.websiteUrl)}"> |
                 <a th:href="'https://' + ${resume.personalInformation.websiteUrl}" th:text="${resume.personalInformation.websiteUrl}">Web</a>
             </span>
 
-            <span th:if="${resume.personalInformation.githubUrl}"> |
+            <span th:if="${!#strings.isEmpty(resume.personalInformation.githubUrl)}"> |
                 <a th:href="'https://' + ${resume.personalInformation.githubUrl}" th:text="${resume.personalInformation.githubUrl}">Github</a>
             </span>
         </div>
@@ -202,6 +191,5 @@
         <span th:text="${resume.skills.developmentTools}">Araçlar</span>
     </div>
 
-</div>
 </body>
 </html>
